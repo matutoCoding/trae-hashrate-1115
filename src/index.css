@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #2d2d2d;
+  background-color: #f5f1ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.font-mono, .tabular {
+  font-family: "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f1ea;
+}
+::-webkit-scrollbar-thumb {
+  background: #cddcd3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a7c2b1;
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-soft border border-sand-200/60 overflow-hidden;
+  }
+  .card-header {
+    @apply px-6 py-5 border-b border-sand-200/60 flex items-center justify-between;
+  }
+  .card-title {
+    @apply font-serif text-lg text-ink-800 font-semibold;
+  }
+  .card-body {
+    @apply p-6;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-ink-800 text-ink-50 border border-amber-400/40 hover:bg-ink-700 hover:shadow-gold hover:-translate-y-0.5 focus:ring-amber-400/50;
+  }
+  .btn-secondary {
+    @apply bg-sand-100 text-ink-700 border border-sand-300 hover:bg-sand-200 hover:shadow-soft focus:ring-ink-400/30;
+  }
+  .btn-outline {
+    @apply border border-ink-300 text-ink-700 hover:bg-ink-50 hover:border-ink-400 focus:ring-ink-400/30;
+  }
+  .btn-danger {
+    @apply bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 focus:ring-red-400/30;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-lg border border-sand-300 bg-white text-sm text-ink-800 placeholder:text-ink-400/60 transition-all focus:outline-none focus:border-amber-400/60 focus:ring-2 focus:ring-amber-400/20;
+  }
+  .select {
+    @apply w-full px-3.5 py-2.5 rounded-lg border border-sand-300 bg-white text-sm text-ink-800 transition-all focus:outline-none focus:border-amber-400/60 focus:ring-2 focus:ring-amber-400/20;
+  }
+  .label {
+    @apply block text-xs font-medium text-ink-600 mb-1.5 tracking-wide;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .divider {
+    @apply h-px bg-sand-200 my-4;
+  }
+  .section-title {
+    @apply font-serif text-base text-ink-700 font-semibold mb-3 flex items-center gap-2;
+  }
+  .stat-value {
+    @apply font-mono text-2xl font-semibold tabular;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium;
+  }
+}
+
+.animate-stagger > * {
+  opacity: 0;
+  animation: stagger-in 0.5s ease-out forwards;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.animate-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.animate-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.animate-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.animate-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.animate-stagger > *:nth-child(6) { animation-delay: 300ms; }
+.animate-stagger > *:nth-child(7) { animation-delay: 360ms; }
+.animate-stagger > *:nth-child(8) { animation-delay: 420ms; }
+.animate-stagger > *:nth-child(9) { animation-delay: 480ms; }
+.animate-stagger > *:nth-child(10) { animation-delay: 540ms; }
+
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
